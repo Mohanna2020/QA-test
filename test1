@@ -1,0 +1,22 @@
+from playwright.sync_api import sync_playwright
+from pytest_playwright.pytest_playwright import browser
+
+with sync_playwright() as playwright:
+    browser=playwright.firefox.launch(headless=False, slow_mo=1000)
+    page=browser.new_page()
+    page.goto("https://playwright.dev")
+    # btn=page.locator("a[href*='/docs/intro']").highlight()
+    # btn.highlight()
+    #
+    link=page.get_by_role("link",name="Get started").click()
+
+
+    # shot=page.locator("a[href*='/docs/screenshots']").click()
+
+    shot=page.get_by_role("link",name="Screenshots").click()
+    page.screenshot(path="Screenshot2.png",full_page=True)
+
+    # v=page.locator("a[href*='/docs/videos']").click()
+    v=page.get_by_role("link",name="Videos").click()
+    browser.close()
+
